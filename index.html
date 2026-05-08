@@ -5,14 +5,53 @@
     <title>Task App</title>
     <link rel="stylesheet" href="style.css">
     <style>
-
+        /* Maintaining previous layout styles */
+        .row {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid gray;
+            padding: 5px 0;
+        }
+        .task-description {
+            flex-basis: 90%;
+            padding: 5px;
+        }
+        .task-status {
+            flex-basis: 10%;
+            min-width: 4em;
+            height: 1em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .todo { background-color: red; }
+        .doing { background-color: yellow; }
+        .done { background-color: green; }
+        
+        /* Basic styling for the form */
+        #task-form {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-bottom: 2px solid #ccc;
+        }
     </style>
 </head>
 
 <body>
     <form id="task-form">
-        
+        <input type="text" id="new-task-description" placeholder="task description" required>
+
+        <select id="new-task-status">
+            <option value="todo">todo</option>
+            <option value="doing">doing</option>
+            <option value="done">done</option>
+        </select>
+
+        <button type="submit" id="add-task">Add</button>
     </form>
+
     <div id="tasks">
         <div id="task-row-1" class="row">
             <div id="task-description-1" class="task-description">pack spikes for track meet</div>
